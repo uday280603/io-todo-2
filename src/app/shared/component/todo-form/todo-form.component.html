@@ -1,0 +1,33 @@
+<div class="card">
+  <!-- id: 1,
+    todoItem: "Learn Angular",-->
+ 
+  <div class="card-body">
+    <form #todoForm="ngForm" (ngSubmit)="onAddTodo()">
+      <div class="form-group">
+        <label for="todoItem">Todo Item</label>
+        <input
+          ngModel
+          required
+          name="todoItem"
+          #todoItem="ngModel"
+          type="text"
+          class="form-control"
+         pattern="^[A-Za-z ]+$"
+        />
+      </div>
+      <ng-container *ngIf="todoItem.dirty">
+        <strong class="text-danger" *ngIf="todoItem.hasError('pattern')"
+          >Please Enter Valid Todo..!</strong
+        >
+      </ng-container>
+
+      <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100" type="submit">
+        Add Todo
+      </button>
+      <button *ngIf="isInEditMode" mat-raised-button color="accent" class="w-100" type="button" (click)="onUpdateTodo()">
+        Update Todo
+      </button>
+    </form>
+  </div>
+</div>
